@@ -105,10 +105,13 @@ el('go').onclick=async()=>{const d=get(),b=el('go');if(!cnt(d)&&!d.fin){say('О�
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){el('mich').hidden=false;let rec=null,act=null;
   document.querySelectorAll('.mic').forEach(m=>{m.hidden=false;m.onclick=()=>{if(rec){const same=act===m;rec.stop();if(same)return}
-    const t=m.previousElementSibling,r=new SR();let base=t.value;r.lang='ru-RU';r.continuous=true;r.interimResults=true;
+    const t=m.previousElementSibling,r=new SR(),base=t.value;let live=false;r.lang='ru-RU';r.continuous=true;r.interimResults=true;
     const add=x=>base+(base&&!/\s$/.test(base)?' ':'')+x;
-    r.onresult=e=>{let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const y=e.results[k];if(y.isFinal)base=add(y[0].transcript.trim());else tmp+=y[0].transcript}t.value=tmp?add(tmp.trim()):base;upd()};
-    r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')setTimeout(()=>say('Микрофон здесь не работает. Нажмите микрофон на клавиатуре телефона или напечатайте ответ.','err'))};
+    const no=()=>say('Микрофон недоступен. Разрешите к нему доступ или откройте ссылку в Chrome либо Safari. На телефоне можно нажать микрофон на клавиатуре.','err');
+    // Android Chrome присылает фразы нарастающим повтором: продолжение заменяет прежний кусок, а не дописывается
+    r.onresult=e=>{const a=[];for(const y of e.results){const s=y[0].transcript.trim(),l=a.length-1;if(!s)continue;if(l>=0&&s.toLowerCase().startsWith(a[l].toLowerCase()))a[l]=s;else a.push(s)}if(a.length){t.value=add(a.join(' '));upd()}};
+    r.onstart=()=>{live=true};setTimeout(()=>{if(rec===r&&!live)no()},8000);
+    r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')setTimeout(no)};
     r.onend=()=>{m.classList.remove('on');m.setAttribute('aria-pressed','false');if(rec===r){rec=null;act=null}};
     rec=r;act=m;m.classList.add('on');m.setAttribute('aria-pressed','true');try{r.start()}catch{r.onend()}}})}
 </script>
