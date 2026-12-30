@@ -1,0 +1,115 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://at-ankety.animio-vn.workers.dev; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A6349'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>Анкета</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#F5F8F6;--ink:#13211B;--soft:#4C5D55;--line:#CBD6D0;--field:#FFFFFF;--acc:#0A6349;--on:#FFFFFF;--pick:#DDEEE6;--err:#A3271B;color-scheme:light dark;accent-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1713;--ink:#E7EFEB;--soft:#A3B4AB;--line:#33423A;--field:#17211C;--acc:#6FD6AE;--on:#08130E;--pick:#1D3A2E;--err:#FF9C8F}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 190px}
+h1{font-size:clamp(28px,5.5vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:0 0 14px;text-wrap:balance}
+p{margin:0}.lead{max-width:62ch}.note{color:var(--soft);font-size:15px;margin-top:10px;max-width:62ch}
+fieldset{border:0;margin:0;padding:34px 0 0;min-width:0}
+fieldset+fieldset{border-top:1px solid var(--line);margin-top:34px}
+legend{float:left;width:100%;padding:0;font-size:20px;line-height:1.3;font-weight:600;text-wrap:pretty}
+legend+*{clear:both}
+.h{color:var(--soft);font-size:15px;padding-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.opts label{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 15px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;line-height:1.3}
+.opts label:hover{border-color:var(--acc)}
+.opts label:has(:checked){background:var(--pick);border-color:var(--acc)}
+.opts input{width:19px;height:19px;margin:0;flex:none}
+.own{display:flex;gap:8px;align-items:flex-start;padding-top:12px}
+textarea,input[type=text]{font:inherit;color:inherit;caret-color:var(--acc);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:11px 13px;width:100%;min-height:48px}
+textarea{resize:vertical;field-sizing:content}
+textarea:hover,input[type=text]:hover{border-color:var(--acc)}
+::placeholder{color:var(--soft);opacity:1}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+button:hover{background:var(--pick)}
+button.main{background:var(--acc);color:var(--on)}button.main:hover{filter:brightness(1.1)}
+button:disabled{opacity:.55;cursor:progress}
+.mic{flex:none;width:48px;padding:0;display:grid;place-items:center}
+.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mic.on{background:var(--err);border-color:var(--err);color:var(--bg)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:14px;line-height:1.25;text-align:left;vertical-align:bottom;padding:0 6px 6px 0;color:var(--soft)}
+tbody th{color:var(--ink);font-size:16px;vertical-align:middle;padding:0 10px 0 0}
+td{padding:3px 6px 3px 0}td input[type=text]{min-height:44px;padding:8px 9px}
+td span{display:none}
+.file{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:12px;font-size:15px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:600;cursor:pointer}
+.file label:hover{background:var(--pick)}.file input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.file output{color:var(--soft);overflow-wrap:anywhere}
+.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar>div{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#st{flex:1 1 200px;font-size:15px;color:var(--soft)}#st.err{color:var(--err)}#st.ok{color:var(--acc);font-weight:600}
+@media (max-width:640px){
+ thead{display:none}table,tbody,tr,td{display:block}tr{padding:14px 0;border-top:1px solid var(--line)}tr:first-child{border-top:0;padding-top:0}
+ tbody th{display:block;font-weight:600;padding:0 0 6px}
+ td{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:center;padding:3px 0}td span{display:block;font-size:15px;color:var(--soft);line-height:1.3}
+ #st{flex-basis:100%}.bar button{flex:1;padding-inline:10px}
+}
+</style>
+<main>
+<h1 id="ttl">Открываем анкету…</h1>
+<p class="lead" id="lead"></p>
+<p class="note late" hidden>Отвечать можно частями: ответы сохраняются в этом браузере, а файлы приложите перед отправкой. Ответы увидит Илья Гельбарт.<span id="mich" hidden> Чтобы надиктовать ответ, нажмите на микрофон.</span></p>
+<form id="f" novalidate></form>
+</main>
+<div class="bar late" hidden><div><span id="st" role="status" aria-live="polite"></span><button type="button" id="cp">Скопировать</button><button type="button" class="main" id="go">Отправить</button></div></div>
+<script type="module">
+const API='https://at-ankety.animio-vn.workers.dev',bad=(h,t)=>{document.getElementById('ttl').textContent=h;document.getElementById('lead').textContent=t;throw 0};
+addEventListener('hashchange',()=>location.reload());
+const code=location.hash.slice(1);if(!/^[A-Za-z0-9]{8,20}$/.test(code))bad('Ссылка неполная','Откройте ссылку целиком, как её прислали.');
+let R;try{R=await fetch(API+'/api/form/'+code)}catch{bad('Анкета не открылась','Проверьте интернет и обновите страницу.')}
+if(!R.ok)bad('Анкета не найдена','Проверьте ссылку или попросите прислать её ещё раз.');
+const F=await R.json();document.title=document.getElementById('ttl').textContent=F.title;document.querySelectorAll('.late').forEach(x=>x.hidden=false);
+const KEY='at-anketa-'+F.id,f=document.getElementById('f'),st=document.getElementById('st'),$=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+document.getElementById('lead').textContent=F.lead;
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',ND='Нет данных';
+const field=(id,label,ph)=>{const m=$('button',{type:'button',className:'mic',hidden:true,innerHTML:ICON});m.setAttribute('aria-label','Надиктовать ответ');m.setAttribute('aria-pressed','false');
+  const t=$('textarea',{id,rows:1,placeholder:ph});t.setAttribute('aria-label',label);return $('div',{className:'own'},t,m)};
+f.append($('fieldset',{},$('legend',{textContent:'Кто заполняет?'}),field('who','Имя и должность','Имя и должность')));
+F.qs.forEach((q,i)=>{const s=$('fieldset',{id:'q'+i},$('legend',{textContent:(i+1)+'. '+q.q}));
+  if(q.h)s.append($('p',{className:'h',textContent:q.h}));
+  const addFile=()=>{if(q.file){const n=$('input',{type:'file',id:'f'+i,accept:'.xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg,.docx,.htm,.html'}),out=$('output');n.onchange=()=>{const x=n.files[0];if(x&&x.size>1e7){n.value='';out.textContent='Файл больше 10 МБ. Выберите файл меньше или напишите, где он лежит.'}else out.textContent=x?x.name:'До 10 МБ'};out.textContent='До 10 МБ';
+    s.append($('div',{className:'file'},n,$('label',{htmlFor:'f'+i,textContent:'Приложить файл'}),out))}};
+  if(q.t)addFile();
+  if(q.t){const tb=$('tbody');q.t.rows.forEach((r,a)=>tb.append($('tr',{},$('th',{scope:'row',textContent:r}),...q.t.cols.map((c,b)=>{const n=$('input',{type:'text',id:`c${i}_${a}_${b}`,autocomplete:'off',inputMode:c==='Дата'?'text':'decimal'});n.setAttribute('aria-label',r+': '+c);return $('td',{},$('span',{textContent:c}),n)}))));
+    s.append($('table',{},$('thead',{},$('tr',{},$('td'),...q.t.cols.map(c=>$('th',{scope:'col',textContent:c})))),tb))}
+  const o=$('div',{className:'opts'});[...q.o||[],ND].forEach(v=>o.append($('label',{},$('input',{type:q.one?'radio':'checkbox',name:'o'+i,value:v}),v)));s.append(o);
+  s.append(field('t'+i,'Свой ответ: '+q.q,'Свой ответ или пояснение'));
+  if(!q.t)addFile();
+  f.append(s)});
+f.append($('fieldset',{},$('legend',{textContent:'Что ещё важно знать?'}),field('fin','Что ещё важно знать','Всё, о чём мы не спросили')));
+const el=id=>document.getElementById(id);
+function get(){return{who:el('who').value.trim(),fin:el('fin').value.trim(),a:F.qs.map((q,i)=>({p:[...document.querySelectorAll(`[name=o${i}]:checked`)].map(x=>x.value),t:el('t'+i).value.trim(),c:q.t?q.t.rows.map((_,a)=>q.t.cols.map((_,b)=>el(`c${i}_${a}_${b}`).value.trim())):undefined}))}}
+function put(d){if(!d)return;el('who').value=d.who||'';el('fin').value=d.fin||'';(d.a||[]).forEach((x,i)=>{if(!F.qs[i])return;document.querySelectorAll(`[name=o${i}]`).forEach(n=>n.checked=(x.p||[]).includes(n.value));el('t'+i).value=x.t||'';(x.c||[]).forEach((r,a)=>r.forEach((v,b)=>{const n=el(`c${i}_${a}_${b}`);if(n)n.value=v}))})}
+const has=(x,i)=>x.p.length||x.t||(x.c||[]).flat().some(Boolean)||el('f'+i)?.files.length;
+const cnt=d=>d.a.filter(has).length;
+function say(m,c=''){st.textContent=m;st.className=c}
+function upd(){const d=get();say(`Отвечено ${cnt(d)} из ${F.qs.length}`);try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}}
+function text(){const d=get(),L=[F.title,'Заполнил: '+(d.who||'не указано')];d.a.forEach((x,i)=>{const q=F.qs[i];L.push('',(i+1)+'. '+q.q);if(x.p.length)L.push('Отмечено: '+x.p.join('; '));(x.c||[]).forEach((r,a)=>{if(r.some(Boolean))L.push(q.t.rows[a]+': '+r.map((v,b)=>v&&q.t.cols[b]+' '+v).filter(Boolean).join(', '))});if(x.t)L.push('Ответ: '+x.t);const n=el('f'+i)?.files[0];if(n)L.push('Файл: '+n.name);if(!has(x,i))L.push('Без ответа')});if(d.fin)L.push('','Ещё важно: '+d.fin);return L.join('\n')}
+try{put(JSON.parse(localStorage.getItem(KEY)))}catch{}upd();
+f.addEventListener('input',upd);
+f.addEventListener('change',e=>{const n=e.target;if(n.type==='checkbox'&&n.checked)document.querySelectorAll(`[name=${n.name}]`).forEach(x=>{if((n.value===ND)!==(x.value===ND))x.checked=false});upd()});
+f.addEventListener('submit',e=>e.preventDefault());
+el('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());say('Ответы скопированы, их можно вставить в сообщение','ok')}catch{say('Браузер не дал скопировать. Нажмите «Отправить».','err')}};
+el('go').onclick=async()=>{const d=get(),b=el('go');if(!cnt(d)&&!d.fin){say('Ответьте хотя бы на один вопрос, потом отправляйте','err');return}
+  const fd=new FormData();fd.append('data',JSON.stringify({form:F.id,answers:d,text:text()}));F.qs.forEach((q,i)=>{const x=el('f'+i)?.files[0];if(x)fd.append('file'+i,x)});
+  b.disabled=true;say('Отправляем…');try{const r=await fetch(API+'/api/answers',{method:'POST',body:fd});if(!r.ok)throw r.status;say('Ответы отправлены, спасибо! Их можно дополнить и отправить ещё раз.','ok')}
+  catch(c){say(c===415?'Такой файл не подходит. Приложите таблицу, PDF, документ или картинку.':c===413?'Файлы слишком большие. Вместе они должны быть до 20 МБ.':c===429?'Слишком много отправок подряд. Попробуйте через час, ответы сохранены.':'Не отправилось. Проверьте интернет и нажмите ещё раз, ответы сохранены.','err')}b.disabled=false};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){el('mich').hidden=false;let rec=null,act=null;
+  document.querySelectorAll('.mic').forEach(m=>{m.hidden=false;m.onclick=()=>{if(rec){const same=act===m;rec.stop();if(same)return}
+    const t=m.previousElementSibling,r=new SR();let base=t.value;r.lang='ru-RU';r.continuous=true;r.interimResults=true;
+    const add=x=>base+(base&&!/\s$/.test(base)?' ':'')+x;
+    r.onresult=e=>{let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const y=e.results[k];if(y.isFinal)base=add(y[0].transcript.trim());else tmp+=y[0].transcript}t.value=tmp?add(tmp.trim()):base;upd()};
+    r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')setTimeout(()=>say('Микрофон здесь не работает. Нажмите микрофон на клавиатуре телефона или напечатайте ответ.','err'))};
+    r.onend=()=>{m.classList.remove('on');m.setAttribute('aria-pressed','false');if(rec===r){rec=null;act=null}};
+    rec=r;act=m;m.classList.add('on');m.setAttribute('aria-pressed','true');try{r.start()}catch{r.onend()}}})}
+</script>
+</body></html>
